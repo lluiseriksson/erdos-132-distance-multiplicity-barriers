@@ -1,0 +1,89 @@
+{
+  "b_edge_histogram": {
+    "5": 12,
+    "6": 8
+  },
+  "hex_ext_triples_checked": 20,
+  "hex_ext_valid_3dist": 2,
+  "id": "C02",
+  "max_b_edges_achieved": 6,
+  "sol01_dists_scaled": [
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      56,
+      0,
+      0,
+      -8
+    ],
+    [
+      56,
+      0,
+      0,
+      8
+    ]
+  ],
+  "sol02_inner_dists_scaled": [
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      56,
+      0,
+      0,
+      -8
+    ],
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      72,
+      0,
+      0,
+      -8
+    ]
+  ],
+  "sol02_outer_dists_scaled": [
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      56,
+      0,
+      0,
+      8
+    ],
+    [
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      72,
+      0,
+      0,
+      8
+    ]
+  ],
+  "title": "R1.H4 (b^2=3a^2) Complete Circle-Closure & 20-Triple Max-6 B-Edge Barrier"
+}

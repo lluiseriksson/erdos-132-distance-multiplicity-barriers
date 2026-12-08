@@ -1,0 +1,23 @@
+{
+  "distinct_distance_hist": {
+    "3": 9,
+    "4": 576,
+    "5": 2468,
+    "6": 5259,
+    "7": 7798,
+    "8": 2454
+  },
+  "id": "C13",
+  "low_mult_count_hist": {
+    "2": 9,
+    "3": 504,
+    "4": 1199,
+    "5": 2295,
+    "6": 5049,
+    "7": 7120,
+    "8": 2388
+  },
+  "min_low_mult_observed": 2,
+  "subsets_checked": 18564,
+  "title": "Exhaustive 18,564 Centered 7-Point Subsets of Z[omega] Ball (0 Low<2 Exceptions)"
+}

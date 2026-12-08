@@ -1,0 +1,54 @@
+import Erdos132DistanceBarriers
+import Erdos132Certs
+
+#print axioms Erdos132DistanceBarriers.sqDist_symm
+#print axioms Erdos132DistanceBarriers.sq_nonneg
+#print axioms Erdos132DistanceBarriers.sq_eq_zero_iff
+#print axioms Erdos132DistanceBarriers.sqDist_nonneg
+#print axioms Erdos132DistanceBarriers.sqDist_translate
+#print axioms Erdos132DistanceBarriers.sqDist_eq_zero_iff
+#print axioms Erdos132DistanceBarriers.ziNorm_eq_sqDist
+#print axioms Erdos132DistanceBarriers.ziNorm_nonneg
+#print axioms Erdos132DistanceBarriers.ziNorm_mul
+#print axioms Erdos132DistanceBarriers.complex_ptolemy_identity
+#print axioms Erdos132DistanceBarriers.zi_parallelogram_id
+#print axioms Erdos132DistanceBarriers.ziNorm_add_le
+#print axioms Erdos132DistanceBarriers.squared_ptolemy_weak_bound
+#print axioms Erdos132DistanceBarriers.cm4_diamond
+#print axioms Erdos132DistanceBarriers.cm4_diamond_forces_three
+#print axioms Erdos132DistanceBarriers.cm4_iso_150
+#print axioms Erdos132DistanceBarriers.cm4_iso_150_forces_quartic
+#print axioms Erdos132DistanceBarriers.cm4_sym_22
+#print axioms Erdos132DistanceBarriers.cm4_sym_22_forces_circum
+#print axioms Erdos132DistanceBarriers.cm4_square_diag
+#print axioms Erdos132DistanceBarriers.cm4_square_diag_forces_two
+#print axioms Erdos132DistanceBarriers.cm4_iso_circum
+#print axioms Erdos132DistanceBarriers.z3Norm_mul
+#print axioms Erdos132DistanceBarriers.r1_h2_dodec_pos_root_quartic
+#print axioms Erdos132DistanceBarriers.r1_h2_dodec_neg_root_quartic
+#print axioms Erdos132DistanceBarriers.r1_h2_circumradius_eq_side
+#print axioms Erdos132DistanceBarriers.four_mul_triSqNorm
+#print axioms Erdos132DistanceBarriers.triSqNorm_nonneg
+#print axioms Erdos132DistanceBarriers.triSqNorm_eq_zero_iff
+#print axioms Erdos132DistanceBarriers.sum_mults_ge_if_at_most_one_low
+#print axioms Erdos132DistanceBarriers.r1_h4_pigeonhole_deg2
+#print axioms Erdos132DistanceBarriers.r1_h4_hex_cap_excludes_8
+#print axioms Erdos132DistanceBarriers.regPoly_sum_even
+#print axioms Erdos132DistanceBarriers.regPoly_sum_odd
+
+#print axioms Erdos132Certs.cert01_hex7_profile
+#print axioms Erdos132Certs.cert02_r1_h4_all_20_triples_le_6
+#print axioms Erdos132Certs.cert03_rhombus4_single_low_mult
+#print axioms Erdos132Certs.cert04_dodec12_exact_profile
+#print axioms Erdos132Certs.cert05_seed6_r1_h2_profile
+#print axioms Erdos132Certs.cert06_tri6_cluster
+#print axioms Erdos132Certs.cert07_hex13_star
+#print axioms Erdos132Certs.cert08_grid_3x3_profile
+#print axioms Erdos132Certs.cert09_grid_4x4_profile
+#print axioms Erdos132Certs.cert10_regular_ngons_3_to_16
+#print axioms Erdos132Certs.cert11_pigeonhole_cap_table
+#print axioms Erdos132Certs.cert12_ptolemy_quad_explicit
+#print axioms Erdos132Certs.cert13_cm4_diamond_witness
+#print axioms Erdos132Certs.cert14_cm4_iso150_z3_vanish
+#print axioms Erdos132Certs.cert15_moser_spindle_counts
+#print axioms Erdos132Certs.cert16_n7_two_low_distances_barrier

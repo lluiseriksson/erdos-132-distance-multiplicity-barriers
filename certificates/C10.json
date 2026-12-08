@@ -1,0 +1,43 @@
+{
+  "constructions": 25,
+  "id": "C10",
+  "sample": [
+    {
+      "diam_edges": 3,
+      "n": 3,
+      "odd_cycle": 3,
+      "pendants": 0
+    },
+    {
+      "diam_edges": 4,
+      "n": 4,
+      "odd_cycle": 3,
+      "pendants": 1
+    },
+    {
+      "diam_edges": 5,
+      "n": 5,
+      "odd_cycle": 3,
+      "pendants": 2
+    },
+    {
+      "diam_edges": 6,
+      "n": 6,
+      "odd_cycle": 3,
+      "pendants": 3
+    },
+    {
+      "diam_edges": 7,
+      "n": 7,
+      "odd_cycle": 3,
+      "pendants": 4
+    },
+    {
+      "diam_edges": 5,
+      "n": 5,
+      "odd_cycle": 5,
+      "pendants": 0
+    }
+  ],
+  "title": "Hopf-Pannwitz Odd-Unicyclic Diameter Extremals (mu(d_max) = n)"
+}

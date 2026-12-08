@@ -1,0 +1,92 @@
+{
+  "ast_purity": {
+    "ast_clean": true,
+    "ast_div": 0,
+    "file": "verify_erdos132.py",
+    "float_calls": 0,
+    "float_literals": 0,
+    "math_imports": 0
+  },
+  "certificates": [
+    {
+      "id": "C01",
+      "sha256": "27b611040423a5e5fa63428646ec2222cc8c96e9e339eca7bec132bb63bc4d4d",
+      "title": "Exact 5x5 Cayley-Menger Polynomial Identities & R1.H2/R1.H4 Zero Loci"
+    },
+    {
+      "id": "C02",
+      "sha256": "9293fbce770870efdd61e6965ae7366d1e5f2a1ffef257ca2b7970ed5bbfed1b",
+      "title": "R1.H4 (b^2=3a^2) Complete Circle-Closure & 20-Triple Max-6 B-Edge Barrier"
+    },
+    {
+      "id": "C03",
+      "sha256": "fc7f53b0c320bd9ceb1726315c289a1f21d3c2e617e4706baabf43ed0e0fbac3",
+      "title": "R1.H2 Z[zeta_12] Seed6 Rigidity & Circumradius-Side Resonance"
+    },
+    {
+      "id": "C04",
+      "sha256": "8aef3aa60a40c0d938ac7303960c093f4208936553fa724d1455afaf04f5ad16",
+      "title": "Moser Spindle Exact Z[sqrt(3), sqrt(11)] 7-Point Distance Spectrum"
+    },
+    {
+      "id": "C05",
+      "sha256": "783f408b92fc6b9d413bf7f952f28a00c6b941c781ddac6338a0424492d26b69",
+      "title": "Eisenstein Triangular Lattice Z[omega] Concentric Shell Multiplicities"
+    },
+    {
+      "id": "C06",
+      "sha256": "2d71d90d2cbb4a45c3d17e6493372273c5585ea2995097bfaf4f16c40637bf48",
+      "title": "Exact Regular n-Gon Distance Spectrum (n=3..30, 100% <= n)"
+    },
+    {
+      "id": "C07",
+      "sha256": "9216432503957dbab8991ad2e7c32bff47986b20f5e96de7135f86dd38d27507",
+      "title": "Square Integer Grid Z[i] k x k Multiplicity Scaling (k=2..8, n=4..64)"
+    },
+    {
+      "id": "C08",
+      "sha256": "54f408b5948d8aad499e55503256b7079eb21209bc8153ee2edcc8c6e89ea96d",
+      "title": "Dodecagon (n=12) & Centered Dodecagon (n=13) Exact Z[zeta_12] Profiles"
+    },
+    {
+      "id": "C09",
+      "sha256": "67a200eeceb917643e1046f56b44bff3ce94b10cf0e52a698868bbeb73445da9",
+      "title": "Small-n Boundary Separation: n<=4 Exceptions vs n>=5 Two-Low-Mult Barrier"
+    },
+    {
+      "id": "C10",
+      "sha256": "f120af5f77882000ecfe2bff29bdf7ac13c6ea19162ddeeeaa96e77c7d08a7f1",
+      "title": "Hopf-Pannwitz Odd-Unicyclic Diameter Extremals (mu(d_max) = n)"
+    },
+    {
+      "id": "C11",
+      "sha256": "dd36b085e9d528e53ee35a57a9045307811d1cd08bfddcb7d2cedcba7bd5be86",
+      "title": "Combinatorial Pigeonhole Ceiling for Single Low-Multiplicity Counterexamples"
+    },
+    {
+      "id": "C12",
+      "sha256": "43ed4221401a1e853e3da7d77323b9705a1298f5e7eb292e95a9f20c08a47b0a",
+      "title": "Min-vs-Max Multiplicity Separation on Triangular Lattice Disks"
+    },
+    {
+      "id": "C13",
+      "sha256": "d954cb2e3999d9e78bba7821c07ac1f4b27cb4c491275cf23ea647c8df694efc",
+      "title": "Exhaustive 18,564 Centered 7-Point Subsets of Z[omega] Ball (0 Low<2 Exceptions)"
+    },
+    {
+      "id": "C14",
+      "sha256": "9bf4eb75c2900deb4a7ca26273a9d07b53f546966b0a26288ca8dc96e49c0193",
+      "title": "Exact Z[i] Ptolemy Bound & Zero Opposite-Side Diameter Violations on Convex Quads"
+    },
+    {
+      "id": "C15",
+      "sha256": "2e4c7773c7b8672ad5ade3a03eaa8681d0d961cf030f3b8b051baac3e8c660b3",
+      "title": "Strict Convex Paraboloid Multiplicity Rigidity (n=5..12)"
+    },
+    {
+      "id": "C16",
+      "sha256": "4b2b7189c69d2b46b7f4d53ff931f15a3706ebd2a2670c0792f8c1e8978a9e3a",
+      "title": "Erdos #132 Distance-Multiplicity Adversarial Summary & SHA-256 Registry"
+    }
+  ]
+}

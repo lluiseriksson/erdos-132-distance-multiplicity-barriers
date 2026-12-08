@@ -1,0 +1,46 @@
+{
+  "id": "C05",
+  "shells": [
+    {
+      "distinct_distances": 3,
+      "low_mult_count": 2,
+      "max_mult": 12,
+      "n": 7,
+      "r2_max": 1,
+      "unit_mult": 12
+    },
+    {
+      "distinct_distances": 6,
+      "low_mult_count": 3,
+      "max_mult": 24,
+      "n": 13,
+      "r2_max": 3,
+      "unit_mult": 24
+    },
+    {
+      "distinct_distances": 8,
+      "low_mult_count": 4,
+      "max_mult": 42,
+      "n": 19,
+      "r2_max": 4,
+      "unit_mult": 42
+    },
+    {
+      "distinct_distances": 13,
+      "low_mult_count": 7,
+      "max_mult": 84,
+      "n": 31,
+      "r2_max": 7,
+      "unit_mult": 72
+    },
+    {
+      "distinct_distances": 15,
+      "low_mult_count": 7,
+      "max_mult": 108,
+      "n": 37,
+      "r2_max": 9,
+      "unit_mult": 90
+    }
+  ],
+  "title": "Eisenstein Triangular Lattice Z[omega] Concentric Shell Multiplicities"
+}

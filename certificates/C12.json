@@ -1,0 +1,30 @@
+{
+  "disks": [
+    {
+      "max_mult": 12,
+      "min_mult": 3,
+      "min_mult_ratio_den": 7,
+      "min_mult_ratio_num": 3,
+      "n": 7,
+      "radius": 1
+    },
+    {
+      "max_mult": 42,
+      "min_mult": 3,
+      "min_mult_ratio_den": 19,
+      "min_mult_ratio_num": 3,
+      "n": 19,
+      "radius": 2
+    },
+    {
+      "max_mult": 108,
+      "min_mult": 3,
+      "min_mult_ratio_den": 37,
+      "min_mult_ratio_num": 3,
+      "n": 37,
+      "radius": 3
+    }
+  ],
+  "id": "C12",
+  "title": "Min-vs-Max Multiplicity Separation on Triangular Lattice Disks"
+}

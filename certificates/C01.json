@@ -1,0 +1,15 @@
+{
+  "diamond_nonflat_example": -104,
+  "diamond_vanish_example": 0,
+  "grid_checked": 100,
+  "id": "C01",
+  "title": "Exact 5x5 Cayley-Menger Polynomial Identities & R1.H2/R1.H4 Zero Loci",
+  "z3_neg_root_residual": [
+    0,
+    0
+  ],
+  "z3_pos_root_residual": [
+    0,
+    0
+  ]
+}

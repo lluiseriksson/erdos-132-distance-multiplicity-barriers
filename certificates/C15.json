@@ -1,0 +1,54 @@
+{
+  "id": "C15",
+  "paraboloids": [
+    {
+      "distinct_dists": 10,
+      "low_mult_count": 10,
+      "max_mult": 1,
+      "n": 5
+    },
+    {
+      "distinct_dists": 15,
+      "low_mult_count": 15,
+      "max_mult": 1,
+      "n": 6
+    },
+    {
+      "distinct_dists": 21,
+      "low_mult_count": 21,
+      "max_mult": 1,
+      "n": 7
+    },
+    {
+      "distinct_dists": 28,
+      "low_mult_count": 28,
+      "max_mult": 1,
+      "n": 8
+    },
+    {
+      "distinct_dists": 36,
+      "low_mult_count": 36,
+      "max_mult": 1,
+      "n": 9
+    },
+    {
+      "distinct_dists": 45,
+      "low_mult_count": 45,
+      "max_mult": 1,
+      "n": 10
+    },
+    {
+      "distinct_dists": 55,
+      "low_mult_count": 55,
+      "max_mult": 1,
+      "n": 11
+    },
+    {
+      "distinct_dists": 66,
+      "low_mult_count": 66,
+      "max_mult": 1,
+      "n": 12
+    }
+  ],
+  "title": "Strict Convex Paraboloid Multiplicity Rigidity (n=5..12)"
+}

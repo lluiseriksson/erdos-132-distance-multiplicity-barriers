@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\CM}{\mathrm{CM}_4}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\textbf{Distance-Multiplicity \& Cayley--Menger Rigidity Barriers for Erd\H{o}s Problem \#132 in Constructive Lean 4 and Exact $\mathbb{Z}/\mathbb{Q}(\sqrt{3},\sqrt{11})$ Arithmetic}}
+\author{Llu\'is Eriksson \\ \texttt{airr.science} \quad \textbar\quad Repository: \href{https://github.com/lluiseriksson/erdos-132-distance-multiplicity-barriers}{\texttt{erdos-132-\allowbreak distance-\allowbreak multiplicity-\allowbreak barriers}}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#132 asks whether every planar set $A \subset \R^2$ of $n \ge 5$ points realizes at least two distinct distances each occurring between at most $n$ pairs of points, and whether the count of such low-multiplicity distances tends to $\infty$ with $n$. While the Hopf--Pannwitz diameter theorem guarantees at least one distance with $\mu_A(d_{\max}) \le n$, closing the finite-configuration gaps requires ruling out dense $3$-distance realizations at $n=7$. Using a constructive \texttt{Init}-only Lean 4.36.0 formalization (\texttt{50} theorems across \texttt{Erdos132\allowbreak Distance\allowbreak Barriers.lean} and \texttt{Erdos132\allowbreak Certs.lean}, \texttt{0 sorryAx}, \texttt{0 Classical.choice}, \texttt{0 Mathlib}) paired with an AST-pure exact-$\mathbb{Z}/\mathbb{Q}$ Python verifier (\texttt{16/16} SHA-256 certificates \texttt{C01--C16}), we prove exact polynomial factorizations of the $5\times 5$ Cayley--Menger determinant $\CM$, resolve the critical $7$-point $3$-distance rigidity branches $b^2 = 3a^2$ (\texttt{R1.H4}) and $b^4 - 4a^2 b^2 + a^4 = 0$ (\texttt{R1.H2}), determine the exact $\Z[\sqrt{3},\sqrt{11}]$ multiplicity spectrum of the Moser spindle ($6/7$ distances with $\mu \le 7$), and audit all $18,564$ centered $7$-point subsets of the $19$-point $\Z[\omega]$ ball.
+\end{abstract}
+
+\section{Introduction and Formal Architecture}
+
+For a finite planar point set $A \subset \R^2$ with $|A|=n$ and distance $d > 0$, let $\mu_A(d) = |\{\{u,v\} \subset A : \|u-v\| = d\}|$ denote the unordered pair multiplicity of $d$. Whereas small-$n$ exceptions exist for $n \le 4$---the equilateral triangle ($n=3$, $\mu=(3)$) and the $60^\circ$ diamond ($n=4$, $\mu=(5,1)$ with a unique distance $\le 4$)---no planar set of size $n \ge 5$ is known to admit fewer than two distances of multiplicity $\le n$.
+
+Our verification isolates both the universal Euclidean ring algebra and the combinatorial reduction barriers into two independent artifact layers executed on OVH Limburgo:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Constructive \texttt{Init}-only Lean 4.36.0 (\texttt{-DwarningAsError=true}):} \texttt{34} universal theorems in \texttt{Erdos132\allowbreak Distance\allowbreak Barriers.lean} and \texttt{16} kernel \texttt{decide} certificates in \texttt{Erdos132\allowbreak Certs.lean} (\texttt{50} audited theorems total, \texttt{0 Classical.choice}, \texttt{0 sorryAx}).
+\item \textbf{AST-pure Exact Verifier (\texttt{verify\_\allowbreak erdos132.py}):} \texttt{0} floating-point literals, \texttt{0} \texttt{float()} calls, \texttt{0 ast.Div} divisions, computing \texttt{16/16} SHA-256 JSON certificates (\texttt{C01--C16}) over $\Z$, $\Z[i]$, $\Z[\omega]$, $\Z[\sqrt{3}]$, and $\Z[\sqrt{3},\sqrt{11}]$.
+\end{itemize}
+
+\section{Cayley--Menger Factorizations and \texorpdfstring{$\mathbb{Z}[\zeta_{12}]$}{Z[zeta\_12]} Rigidity}
+
+Placing four planar points with pairwise squared distances $s_{12}, s_{13}, s_{23}, s_{14}, s_{24}, s_{34}$ imposes vanishing of the expanded $5\times 5$ Cayley--Menger determinant \texttt{cm4Det}. In \texttt{Erdos132\allowbreak Distance\allowbreak Barriers.lean}, we prove five exact integer polynomial factorizations without \texttt{Mathlib}:
+
+\begin{theorem}[Constructive Cayley--Menger Rigidity Laws]
+Over $\Z$, \texttt{cm4Det} satisfies the universal identities:
+\begin{align*}
+\CM(A,A,A,A,A,B) &= 2AB(3A - B) && (\texttt{cm4\_\allowbreak diamond}),\\
+\CM(A,A,A,A,B,B) &= -2A(A^2 - 4AB + B^2) && (\texttt{cm4\_\allowbreak iso\_\allowbreak 150}),\\
+\CM(A,A,A,B,B,B) &= -2A^2(A - 3B) && (\texttt{cm4\_\allowbreak sym\_\allowbreak 22}),\\
+\CM(A,B,A,A,B,A) &= 4B^2(2A - B) && (\texttt{cm4\_\allowbreak square\_\allowbreak diag}),\\
+\CM(A,A,B,R,R,R) &= -2B(A^2 - 4AR + BR) && (\texttt{cm4\_\allowbreak iso\_\allowbreak circum}).
+\end{align*}
+\end{theorem}
+
+For $A,B > 0$, vanishing of $\CM$ immediately forces $b^2 = 3a^2$ (\texttt{R1.H4}) in the $60^\circ$ diamond and $(b^2)^2 - 4a^2 b^2 + a^4 = 0$ (\texttt{R1.H2}) whenever an equilateral triangle $\{p_0,p_1,p_2\}$ extends to a point at distances $(a,b,b)$. Moreover, \texttt{cm4\_\allowbreak iso\_\allowbreak circum} exposes an exact circumradius resonance: an isosceles triangle $(a,a,b)$ has circumradius $R = b$ if and only if $A^2 = (4A - B)B$, i.e., $B^2 - 4AB + A^2 = 0$, verified constructively in $\Z[\sqrt{3}]$ for $A=(4,0)$ and $B=(8,\pm 4)$ (\texttt{r1\_\allowbreak h2\_\allowbreak circumradius\_\allowbreak eq\_\allowbreak side}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_r1h4_r1h2_rigidity.png}
+\caption{Geometric rigidity mechanisms for \texttt{R1.H4} ($b^2=3a^2$, left) and \texttt{R1.H2} ($B^2-4AB+A^2=0$, right). Left: $10/12$ diamond $b$-circle intersections fail the $3$-distance constraint, locking valid extensions onto the $6$ hexagonal neighbors ($c=2a$) with at most $6$ $b$-edges across all $20$ triples. Right: the $6$-point $\Z[\zeta_{12}]$ seed saturates $(6,6,3)$ on $\{4, 8+4\sqrt{3}, 16+8\sqrt{3}\}$, forcing a $4$th distance upon adding any $7$th $b$-extension.}
+\label{fig:rigidity}
+\end{figure}
+
+\section{Resolution of \texorpdfstring{$7$-Point $3$-Distance Barriers (\texttt{R1.H4} \& \texttt{R1.H2})}{7-Point 3-Distance Barriers (R1.H4 and R1.H2)}}
+
+On $n=7$ points ($\binom{7}{2}=21$ pairs), pigeonhole (\texttt{sum\_\allowbreak mults\_\allowbreak ge\_\allowbreak if\_\allowbreak at\_\allowbreak most\_\allowbreak one\_\allowbreak low}) rules out $k \ge 4$ distances having at most one low-multiplicity distance ($3\times 8 = 24 > 21$). Under $k=3$ distances $0 < a < b < c$, Hopf--Pannwitz guarantees $\mu_A(c) \le 7$, so failure would require $\mu_A(b) \ge 8$.
+
+\begin{theorem}[{$7$-Point Diamond \& $\Z[\zeta_{12}]$ Multiplicity Ceilings}]
+For any $7$-point $3$-distance configuration $A=\{p_0,p_1,p_2,p_3,r_1,r_2,r_3\}$ built on a $b^2=3a^2$ diamond (\texttt{R1.H4}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item If $\mu_A(b) \ge 8$, then $\max_i \deg_b(r_i \to \{p_0..p_3\}) \ge 2$ (\texttt{r1\_\allowbreak h4\_\allowbreak pigeonhole\_\allowbreak deg2}).
+\item Over $\Q(\sqrt{3},\sqrt{33})$ (\texttt{C02}), $10$ of the $12$ circle-intersection solutions of $d(r,p_i)=d(r,p_j)=b$ generate either a distance $<b$ distinct from $a$ or two distinct distances $>b$, breaking $k \le 3$.
+\item The remaining pair $(\pm 3, 0)$ forces $c=2a$, locking $\{r_1,r_2,r_3\}$ inside the $6$ hexagonal lattice neighbors. Across all $\binom{6}{3}=20$ triples (\texttt{cert02\_\allowbreak r1\_\allowbreak h4\_\allowbreak all\_\allowbreak 20\_\allowbreak triples\_\allowbreak le\_\allowbreak 6}), $\max \mu_A(b) = 6 < 8$ (\texttt{r1\_\allowbreak h4\_\allowbreak hex\_\allowbreak cap\_\allowbreak excludes\_\allowbreak 8}).
+\end{enumerate}
+\end{theorem}
+
+For \texttt{R1.H2}, exact $\Z[\sqrt{3}]$ enumeration (\texttt{C03}, \texttt{cert05}) shows the concentric Star-of-David $6$-point seed realizes $(6,6,3)$ on $\{4, 8+4\sqrt{3}, 16+8\sqrt{3}\}$, while every $7$th circle-intersection point with $\deg_b \ge 2$ adds at least one incompatible distance ($4$ distinct distances total).
+
+\section{Moser Spindle, Ptolemy Bounds, and Lattice Scaling}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_moser_and_hex19_census.png}
+\caption{Left (\texttt{C04}): Exact $\Z[\sqrt{3},\sqrt{11}]$ multiplicity spectrum of the $7$-point Moser spindle ($11$ unit edges $> 7$, while all $6$ remaining distances satisfy $\mu \le 2 \le 7$). Right (\texttt{C13}): Distribution of low-multiplicity distances across all $18,564$ centered $7$-point subsets of the $19$-point $\Z[\omega]$ ball ($0$ instances with fewer than $2$ low-multiplicity distances).}
+\label{fig:moser}
+\end{figure}
+
+Figure~\ref{fig:moser} summarizes two sharp $n=7$ stress tests. Although the Moser spindle achieves $11 > 7$ unit edges, solving its exact coordinates over $\Z[\sqrt{3},\sqrt{11}]$ (scaled $\text{unit}^2 = 144$) yields $7$ distinct distances with multiplicities $[1,2,2,11,1,2,2]$ (\texttt{cert15}); six of the seven distances obey $\mu \le 2 \le 7$. Likewise, enumerating all $18,564$ centered $7$-point subsets of the radius-$2$ Eisenstein ball $\Z[\omega]$ yields $0$ configurations with $< 2$ distances below $7$, and identifies the centered regular hexagon $(12,6,3)$ as the unique $3$-distance multiplicity profile class up to ball-contained shifts and scalings.
+
+In \texttt{Erdos132\allowbreak Distance\allowbreak Barriers.lean}, we also formalize the complex Ptolemy identity over $\Z[i]$ (\texttt{complex\_\allowbreak ptolemy\_\allowbreak identity}) and its parallelogram corollary (\texttt{squared\_\allowbreak ptolemy\_\allowbreak weak\_\allowbreak bound}), verified against convex integer quadrilaterals in \texttt{C14} with $0$ opposite-edge diameter violations, alongside exact pair-sum identities for all regular $n$-gons (\texttt{regPoly\_\allowbreak sum\_\allowbreak even}, \texttt{regPoly\_\allowbreak sum\_\allowbreak odd}; Figure~\ref{fig:scaling}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_scaling_and_pigeonhole_gap.png}
+\caption{Left: Growth of distances satisfying $\mu_A(d) \le n$ across regular $n$-gons ($\lfloor n/2 \rfloor$), square $\Z[i]$ grids ($2\times 2$ to $8\times 8$, \texttt{C07}), and concentric $\Z[\omega]$ hexagonal shells (\texttt{C05}). Right: Pigeonhole distinct-distance ceiling $\lfloor (\binom{n}{2}-1)/(n+1) \rfloor + 1$ (\texttt{C11}) showing why any counterexample with at most one low-multiplicity distance at $n=7$ is restricted to $k \le 3$ distinct distances.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Artifact Layer & Scope & Metric / Count & Axiom / Float Audit & Status \\
+\midrule
+\texttt{Erdos132DistanceBarriers.lean} & Universal Euclidean & 34 theorems & \texttt{0 Classical.choice}, \texttt{0 sorryAx} & Verified \\
+\texttt{Erdos132Certs.lean} & Kernel \texttt{decide} & 16 certificates & \texttt{0 axioms}, \texttt{0 Mathlib} & Verified \\
+\texttt{verify\_erdos132.py} & Exact $\Z/\Q(\sqrt{3},\sqrt{11})$ & \texttt{C01--C16} SHA-256 & \texttt{0} floats, \texttt{0 ast.Div} & Verified \\
+\texttt{test\_adversarial.py} & \texttt{pytest} suite & 58 checks & Perturbation \& AST clean & Verified \\
+\bottomrule
+\end{tabular}
+\caption{Verification ledger for \texttt{erdos-132-distance-multiplicity-barriers} on OVH Limburgo.}
+\label{tab:ledger}
+\end{table}
+
+\end{document}

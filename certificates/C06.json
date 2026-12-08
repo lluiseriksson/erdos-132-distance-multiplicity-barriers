@@ -1,0 +1,31 @@
+{
+  "count_polygons": 28,
+  "id": "C06",
+  "sample_rows": [
+    {
+      "all_le_n": true,
+      "diam_mult": 3,
+      "distinct_dists": 1,
+      "n": 3
+    },
+    {
+      "all_le_n": true,
+      "diam_mult": 7,
+      "distinct_dists": 3,
+      "n": 7
+    },
+    {
+      "all_le_n": true,
+      "diam_mult": 6,
+      "distinct_dists": 6,
+      "n": 12
+    },
+    {
+      "all_le_n": true,
+      "diam_mult": 15,
+      "distinct_dists": 15,
+      "n": 30
+    }
+  ],
+  "title": "Exact Regular n-Gon Distance Spectrum (n=3..30, 100% <= n)"
+}

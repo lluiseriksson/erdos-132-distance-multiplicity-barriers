@@ -1,0 +1,20 @@
+{
+  "ast_purity": {
+    "ast_clean": true,
+    "ast_div": 0,
+    "file": "verify_erdos132.py",
+    "float_calls": 0,
+    "float_literals": 0,
+    "math_imports": 0
+  },
+  "id": "C16",
+  "lean_barriers": {
+    "convex_quad_opposite_diam_violations": 0,
+    "hex19_all_7pt_min_low_mult": 2,
+    "moser_spindle_low_mult_count": 6,
+    "r1_h2_seed6_total_dists_with_7th_pt": 4,
+    "r1_h4_diamond_max_b_edges_on_7pts": 6
+  },
+  "title": "Erdos #132 Distance-Multiplicity Adversarial Summary & SHA-256 Registry",
+  "total_certificates": 16
+}

@@ -1,0 +1,38 @@
+{
+  "cand7_total_distinct_distances": 4,
+  "centroid_scaled_dists_inner": [
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      0
+    ]
+  ],
+  "centroid_scaled_dists_outer": [
+    [
+      48,
+      24
+    ],
+    [
+      48,
+      24
+    ],
+    [
+      48,
+      24
+    ]
+  ],
+  "id": "C03",
+  "seed6_mults": {
+    "16+8s3": 3,
+    "4": 6,
+    "8+4s3": 6
+  },
+  "title": "R1.H2 Z[zeta_12] Seed6 Rigidity & Circumradius-Side Resonance"
+}

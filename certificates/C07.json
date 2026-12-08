@@ -1,0 +1,62 @@
+{
+  "grids": [
+    {
+      "diam_mult": 2,
+      "distinct_dists": 2,
+      "high_mult_gt_n": 0,
+      "k": 2,
+      "low_mult_le_n": 2,
+      "n": 4
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 5,
+      "high_mult_gt_n": 1,
+      "k": 3,
+      "low_mult_le_n": 4,
+      "n": 9
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 9,
+      "high_mult_gt_n": 3,
+      "k": 4,
+      "low_mult_le_n": 6,
+      "n": 16
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 14,
+      "high_mult_gt_n": 5,
+      "k": 5,
+      "low_mult_le_n": 9,
+      "n": 25
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 19,
+      "high_mult_gt_n": 7,
+      "k": 6,
+      "low_mult_le_n": 12,
+      "n": 36
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 26,
+      "high_mult_gt_n": 11,
+      "k": 7,
+      "low_mult_le_n": 15,
+      "n": 49
+    },
+    {
+      "diam_mult": 2,
+      "distinct_dists": 33,
+      "high_mult_gt_n": 13,
+      "k": 8,
+      "low_mult_le_n": 20,
+      "n": 64
+    }
+  ],
+  "id": "C07",
+  "title": "Square Integer Grid Z[i] k x k Multiplicity Scaling (k=2..8, n=4..64)"
+}
